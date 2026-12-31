@@ -120,24 +120,13 @@ function runAway(event) {
   noButton.style.translate = `${left - noButton.offsetLeft}px ${top - noButton.offsetTop}px`;
 }
 
-// Browsers usually block sound until the visitor interacts, so retry on each tap or key press until it plays.
-const songTriggers = ["click", "touchend", "keydown"];
-
-function playSong() {
-  song.play().catch(() => {});
-}
-
-function stopWaitingToPlay() {
-  songTriggers.forEach((type) => document.removeEventListener(type, playSong));
-}
-
-songTriggers.forEach((type) => document.addEventListener(type, playSong));
-song.addEventListener("playing", stopWaitingToPlay, { once: true });
-playSong();
+// Browsers only allow sound after a tap, so the song starts with the start button.
+document.querySelector("#start .next").addEventListener("click", () => song.play());
 
 document.querySelectorAll(".photo").forEach(surroundWithHearts);
 drawBigHeart(document.querySelector(".big-heart"));
 
+decorate("start", "stars", 70);
 decorate("letter", "petals", 18);
 decorate("photos", "hearts", 16);
 decorate("question", "stars", 70);

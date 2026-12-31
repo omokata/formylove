@@ -63,6 +63,7 @@ body {
   color: var(--blush);
 }
 
+#start,
 #question {
   background: var(--wine);
   color: var(--blush);
@@ -92,6 +93,12 @@ h1 {
 
 #question h1 {
   max-width: 17ch;
+}
+
+.hint {
+  font-size: 1.1rem;
+  text-wrap: balance;
+  opacity: 0.8;
 }
 
 /* Moving backgrounds */
@@ -125,6 +132,7 @@ h1 {
     radial-gradient(circle at 90% 95%, #96183f, transparent 55%);
 }
 
+#start::before,
 #question::before {
   background:
     radial-gradient(ellipse at 50% 115%, #96234a, transparent 60%),
@@ -181,6 +189,7 @@ h1 {
   animation: beat 1.4s ease-in-out infinite;
 }
 
+#start .next .heart,
 #letter .next .heart { color: var(--rose); }
 #photos .next .heart { color: var(--wine); }
 
