@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>For Ismalia Nabila</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="heart-symbol">
+    <symbol id="heart" viewBox="0 0 24 22">
+      <path transform="translate(12 11)" d="M0 10C-15 0 -12 -10 -6 -10C-3 -10 -1 -8 0 -6C1 -8 3 -10 6 -10C12 -10 15 0 0 10Z"/>
+    </symbol>
+  </svg>
+
+  <main>
+    <section class="stage" id="letter" tabindex="-1">
+      <h1>Hi sayang,</h1>
+      <p class="message">terima kasih dah teman yayang dari awal tahun ni sampai lah dah nak masuk 2027.</p>
+      <p class="message">dari 2020 sampai la 2027 dah ni yeayyy!!!</p>
+      <button class="next" data-next="photos">
+        <svg class="heart" viewBox="0 0 24 22" aria-hidden="true"><use href="#heart"/></svg>
+        Tap my heart
+      </button>
+    </section>
+
+    <section class="stage" id="photos" tabindex="-1" hidden>
+      <div class="gallery">
+        <div class="photo"><img src="images/photo1.jpg" alt="The two of us"></div>
+        <div class="photo"><img src="images/photo2.jpg" alt="The two of us"></div>
+        <div class="photo"><img src="images/photo3.jpg" alt="The two of us"></div>
+      </div>
+      <h1>I LOVE YOU FOREVER SAYANG!!!</h1>
+      <button class="next" data-next="question">
+        <svg class="heart" viewBox="0 0 24 22" aria-hidden="true"><use href="#heart"/></svg>
+        One more thing
+      </button>
+    </section>
+
+    <section class="stage" id="question" tabindex="-1" hidden>
+      <h1>Will you continue to be my girlfriend and soon my wife?</h1>
+      <div class="answers">
+        <button id="yes" data-next="finale">Yes</button>
+        <button id="no">No</button>
+      </div>
+    </section>
+
+    <section class="stage" id="finale" tabindex="-1" hidden>
+      <div class="big-heart">
+        <h1>YEAYYY!!!</h1>
+        <p>I LOVE YOU SAYANG!!!</p>
+      </div>
+    </section>
+  </main>
+
+  <svg class="swell" aria-hidden="true">
+    <path d="M0 10C-15 0 -12 -10 -6 -10C-3 -10 -1 -8 0 -6C1 -8 3 -10 6 -10C12 -10 15 0 0 10Z" transform="scale(0)"/>
+  </svg>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+:root {
+  --blush: #ffe6ea;
+  --rose: #c92f55;
+  --wine: #430b20;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background: var(--blush);
+  font-family: "Caprasimo", Georgia, serif;
+  line-height: 1.35;
+}
+
+.heart-symbol {
+  display: none;
+}
+
+.heart {
+  display: block;
+  fill: currentColor;
+}
+
+/* Stages */
+
+.stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  justify-items: center;
+  align-content: safe center;
+  gap: clamp(1.75rem, 5vh, 3.5rem);
+  padding: 1.5rem;
+  overflow: hidden auto;
+  text-align: center;
+  outline: none;
+}
+
+.stage[hidden] {
+  display: none;
+}
+
+.stage > * {
+  animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.stage > :nth-child(2) { animation-delay: 0.25s; }
+.stage > :nth-child(3) { animation-delay: 0.5s; }
+.stage > :nth-child(4) { animation-delay: 0.75s; }
+
+#letter,
+#finale {
+  background: var(--blush);
+  color: var(--wine);
+}
+
+#photos {
+  background: var(--rose);
+  color: var(--blush);
+}
+
+#question {
+  background: var(--wine);
+  color: var(--blush);
+}
+
+h1 {
+  font-size: clamp(2.2rem, 7vw, 4.75rem);
+  font-weight: 400;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+#letter {
+  gap: clamp(1.25rem, 3.5vh, 2.25rem);
+}
+
+#letter h1 {
+  color: var(--rose);
+  font-size: clamp(3rem, 11vw, 7rem);
+}
+
+.message {
+  max-width: 27ch;
+  font-size: clamp(1.3rem, 3.2vw, 2.1rem);
+  text-wrap: balance;
+}
+
+#question h1 {
+  max-width: 17ch;
+}
+
+/* Heart button that opens the next stage */
+
+.next {
+  padding: 0.5rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.next .heart {
+  width: 5rem;
+  margin: 0 auto 0.4rem;
+  animation: beat 1.4s ease-in-out infinite;
+}
+
+#letter .next .heart { color: var(--rose); }
+#photos .next .heart { color: var(--wine); }
+
+.swell {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Photos */
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.photo {
+  position: relative;
+  width: min(21vw, 36vh);
+  aspect-ratio: 4 / 5;
+}
+
+.photo:nth-child(1) { rotate: -4deg; }
+.photo:nth-child(2) { translate: 0 -0.75rem; }
+.photo:nth-child(3) { rotate: 4deg; }
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--wine);
+}
+
+.photo .heart {
+  position: absolute;
+  width: 15%;
+  translate: -50% -50%;
+  animation: beat 2.4s ease-in-out infinite;
+}
+
+/* Yes and no */
+
+.answers {
+  display: flex;
+  gap: 1.25rem;
+  animation-name: fade;
+}
+
+.answers button {
+  min-width: 8rem;
+  padding: 0.8rem 2rem;
+  border: 3px solid var(--blush);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+#yes {
+  background: var(--blush);
+  color: var(--wine);
+}
+
+#no {
+  background: var(--wine);
+  color: var(--blush);
+  transition: translate 0.25s ease-out;
+}
+
+button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Finale */
+
+.big-heart {
+  position: relative;
+  display: grid;
+  place-content: center;
+  gap: 0.5rem;
+  width: min(88vw, 78vh);
+  aspect-ratio: 1;
+  animation: none;
+}
+
+.big-heart h1 {
+  color: var(--rose);
+}
+
+.big-heart p {
+  font-size: clamp(1.1rem, 3vw, 1.7rem);
+}
+
+.big-heart .heart {
+  position: absolute;
+  width: 7%;
+  color: var(--rose);
+  translate: -50% -50%;
+  animation:
+    fly-out 1.2s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards,
+    beat 1.8s ease-in-out 1.4s infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+@keyframes beat {
+  0%, 40%, 100% { scale: 1; }
+  20% { scale: 1.2; }
+}
+
+@keyframes fly-out {
+  from {
+    left: 50%;
+    top: 50%;
+    opacity: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .photo {
+    width: min(35vw, 23vh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  .stage > *,
+  .heart {
+    animation: none !important;
+    transition: none !important;
+  }
+}
