@@ -66,6 +66,29 @@ function drawBigHeart(container) {
   }
 }
 
+// Fills a stage's background with petals, hearts or stars.
+function decorate(id, kind, count) {
+  const backdrop = document.createElement("div");
+  backdrop.className = `backdrop ${kind}`;
+  backdrop.setAttribute("aria-hidden", "true");
+
+  for (let i = 0; i < count; i++) {
+    const piece =
+      kind === "hearts" ? document.querySelector(".next .heart").cloneNode(true) : document.createElement("i");
+    // Spread evenly across the width, with a little randomness so it doesn't look like a grid.
+    piece.style.left = `${((i + Math.random()) / count) * 100}%`;
+    piece.style.setProperty("--size", Math.random().toFixed(2));
+    if (kind === "stars") piece.style.top = `${Math.random() * 100}%`;
+
+    const seconds = kind === "stars" ? 2 + Math.random() * 4 : 12 + Math.random() * 12;
+    piece.style.animationDuration = `${seconds}s`;
+    piece.style.animationDelay = `${-Math.random() * seconds}s`;
+    backdrop.append(piece);
+  }
+
+  document.getElementById(id).append(backdrop);
+}
+
 function distanceToBox(x, y, box) {
   const dx = Math.max(box.left - x, 0, x - box.right);
   const dy = Math.max(box.top - y, 0, y - box.bottom);
@@ -114,6 +137,12 @@ playSong();
 
 document.querySelectorAll(".photo").forEach(surroundWithHearts);
 drawBigHeart(document.querySelector(".big-heart"));
+
+decorate("letter", "petals", 18);
+decorate("photos", "hearts", 16);
+decorate("question", "stars", 70);
+decorate("finale", "petals", 24);
+decorate("love-letter", "hearts", 16);
 
 document.querySelectorAll("[data-next]").forEach((button) => {
   button.addEventListener("click", () => goToStage(button.dataset.next, button));
