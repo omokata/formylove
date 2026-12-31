@@ -133,6 +133,17 @@ decorate("question", "stars", 70);
 decorate("finale", "petals", 24);
 decorate("love-letter", "hearts", 16);
 
+// Every stage after the first gets a button back to the one before it.
+document.querySelectorAll(".stage").forEach((stage, i, stages) => {
+  if (i === 0) return;
+  const back = document.createElement("button");
+  back.className = "back";
+  back.dataset.next = stages[i - 1].id;
+  back.setAttribute("aria-label", "Balik");
+  back.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19"/></svg>`;
+  stage.append(back);
+});
+
 document.querySelectorAll("[data-next]").forEach((button) => {
   button.addEventListener("click", () => goToStage(button.dataset.next, button));
 });

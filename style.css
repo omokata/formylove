@@ -95,8 +95,36 @@ h1 {
   max-width: 17ch;
 }
 
+/* Scrolls away with the page, so it never covers the letter */
+.back {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.5rem;
+  border: 2px solid var(--rose);
+  border-radius: 50%;
+  background: var(--blush);
+  color: var(--rose);
+  cursor: pointer;
+}
+
+.stage > .back {
+  animation-delay: 0s;
+}
+
+.back svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .hint {
-  font-size: 1.1rem;
+  font-size: 1rem;
   text-wrap: balance;
   opacity: 0.8;
 }
@@ -290,6 +318,12 @@ button:focus-visible {
   font-size: min(4.5vw, 3vh);
 }
 
+.big-heart .hint {
+  max-width: 16ch;
+  margin: 0.25rem auto 0;
+  font-size: min(3.6vw, 2.3vh);
+}
+
 .big-heart .heart {
   position: absolute;
   width: 7%;
@@ -298,6 +332,144 @@ button:focus-visible {
   animation:
     fly-out 1.2s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards,
     beat 1.8s ease-in-out 1.4s infinite;
+}
+
+/* Toys */
+
+.stage {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stage:not(#love-letter) {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.play-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.play-layer > * {
+  position: absolute;
+}
+
+.shooting-star {
+  width: 9rem;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #fff, transparent);
+  transform-origin: left;
+}
+
+.rocket {
+  width: 6px;
+  height: 22px;
+  border-radius: 6px;
+  background: linear-gradient(var(--rose), transparent);
+}
+
+.flower {
+  transform: translate(-50%, -28%);
+}
+
+.flower svg {
+  display: block;
+  transform-origin: bottom;
+  animation: grow 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.3) backwards;
+}
+
+.bloom {
+  transform-origin: 30px 28px;
+  animation: grow 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.5) 0.35s backwards;
+}
+
+.photo img {
+  cursor: pointer;
+}
+
+.photo > .heart {
+  pointer-events: none;
+}
+
+.kiss {
+  position: absolute;
+  width: 32%;
+  translate: -50% -50%;
+  fill: #d81e4a;
+  opacity: 0.85;
+  pointer-events: none;
+  animation: grow 0.25s ease-out, fade 1s ease-in 3s reverse forwards;
+}
+
+.kiss svg {
+  display: block;
+}
+
+.love-meter {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+}
+
+#meter {
+  position: relative;
+  width: 6rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #8d3350;
+  cursor: pointer;
+  scale: calc(1 + var(--love, 0) * 0.25);
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+
+#meter .filled {
+  position: absolute;
+  inset: 0;
+  color: #ff5c80;
+  clip-path: inset(calc(100% - var(--love, 0) * 100%) 0 0 0);
+}
+
+#cat {
+  width: 10rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--wine);
+  cursor: pointer;
+}
+
+#cat svg {
+  display: block;
+}
+
+#cat-says {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  background: var(--blush);
+  white-space: nowrap;
+}
+
+#cat .tail {
+  transform-origin: 88px 86px;
+  animation: wag 1.6s ease-in-out infinite;
+}
+
+#cat .eyes-happy,
+#cat.happy .eyes-open {
+  display: none;
+}
+
+#cat.happy .eyes-happy {
+  display: inline;
 }
 
 /* Waits until the big heart has formed */
@@ -427,6 +599,14 @@ button:focus-visible {
   to { transform: translate(-1rem, calc(100vh + 6rem)) rotate(330deg); }
 }
 
+@keyframes grow {
+  from { scale: 0; }
+}
+
+@keyframes wag {
+  50% { rotate: 14deg; }
+}
+
 @keyframes twinkle {
   0%, 100% { opacity: 0.9; }
   50% { opacity: 0.2; }
@@ -448,6 +628,18 @@ button:focus-visible {
     left: 50%;
     top: 50%;
     opacity: 0;
+  }
+}
+
+/* Room for the back button above the photos and the letter */
+@media (max-width: 800px) {
+  #photos,
+  #love-letter {
+    padding-top: 4.25rem;
+  }
+
+  #photos {
+    gap: 1.25rem;
   }
 }
 

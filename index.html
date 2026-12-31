@@ -25,6 +25,7 @@
         Tap to start
       </button>
       <p class="hint">Ada lagu tau, kuatkan volume dulu ^_^</p>
+      <p class="hint">Tap tap langit ayang.. hehe</p>
     </section>
 
     <section class="stage" id="letter" tabindex="-1" hidden>
@@ -35,6 +36,7 @@
         <svg class="heart" viewBox="0 0 24 22" aria-hidden="true"><use href="#heart"/></svg>
         Tap my heart
       </button>
+      <p class="hint">Tap mana-mana, tanam bunga</p>
     </section>
 
     <section class="stage" id="photos" tabindex="-1" hidden>
@@ -48,6 +50,7 @@
         <svg class="heart" viewBox="0 0 24 22" aria-hidden="true"><use href="#heart"/></svg>
         One more thing
       </button>
+      <p class="hint">Tap gambar, bagi kiss</p>
     </section>
 
     <section class="stage" id="question" tabindex="-1" hidden>
@@ -56,12 +59,20 @@
         <button id="yes" data-next="finale">Yes</button>
         <button id="no">No</button>
       </div>
+      <div class="love-meter">
+        <button id="meter" aria-label="Love meter, hold to fill">
+          <svg class="heart" viewBox="0 0 24 22" aria-hidden="true"><use href="#heart"/></svg>
+          <svg class="heart filled" viewBox="0 0 24 22" aria-hidden="true"><use href="#heart"/></svg>
+        </button>
+        <p class="hint" id="meter-text">Tekan lama-lama, ukur sayang saya</p>
+      </div>
     </section>
 
     <section class="stage" id="finale" tabindex="-1" hidden>
       <div class="big-heart">
         <h1>YEAYYY!!!</h1>
         <p>I LOVE YOU SAYANG!!!</p>
+        <p class="hint">Tap mana-mana, ada bunga api</p>
       </div>
       <button class="next" data-next="love-letter">
         <span class="envelope" aria-hidden="true">
@@ -84,6 +95,23 @@
         <p class="thanks">Terima kasih bidadariku. <span>I love you &lt;3</span></p>
         <p>Yang benar,<br>Amin</p>
       </article>
+      <button id="cat" aria-label="Pet the cat">
+        <span id="cat-says">usap saya~</span>
+        <svg viewBox="0 0 120 100" aria-hidden="true">
+          <path class="tail" d="M88 86Q112 84 108 62Q106 52 100 56" fill="none" stroke="#ffd9b8" stroke-width="9" stroke-linecap="round"/>
+          <ellipse cx="60" cy="80" rx="34" ry="19" fill="#fff1e3"/>
+          <path d="M31 34L33 6L54 21ZM89 34L87 6L66 21Z" fill="#ffd9b8"/>
+          <path d="M36 25L37 13L46 20ZM84 25L83 13L74 20Z" fill="#ff9fb2"/>
+          <ellipse cx="60" cy="43" rx="33" ry="27" fill="#fff1e3"/>
+          <path d="M50 18Q60 13 70 18Q66 29 60 29Q54 29 50 18Z" fill="#ffd9b8"/>
+          <g class="eyes-open" fill="#430b20"><circle cx="46" cy="43" r="4.5"/><circle cx="74" cy="43" r="4.5"/><circle cx="47.5" cy="41.5" r="1.5" fill="#fff"/><circle cx="75.5" cy="41.5" r="1.5" fill="#fff"/></g>
+          <path class="eyes-happy" d="M40 45Q46 37 52 45M68 45Q74 37 80 45" fill="none" stroke="#430b20" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="38" cy="53" rx="5" ry="3" fill="#ffb3c1"/><ellipse cx="82" cy="53" rx="5" ry="3" fill="#ffb3c1"/>
+          <path d="M57 49H63L60 53Z" fill="#e8436b"/>
+          <path d="M60 53Q56 59 52 55M60 53Q64 59 68 55" fill="none" stroke="#430b20" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="47" cy="95" rx="9" ry="5" fill="#fff"/><ellipse cx="73" cy="95" rx="9" ry="5" fill="#fff"/>
+        </svg>
+      </button>
     </section>
   </main>
 
@@ -94,5 +122,6 @@
   <audio id="song" src="penjaga_hati.mp3" preload="auto"></audio>
 
   <script src="script.js"></script>
+  <script src="toys.js"></script>
 </body>
 </html>
